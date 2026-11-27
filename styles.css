@@ -1,5 +1,6 @@
 /* Velvet Curb Valet
-   Black #000, ivory #F2EDE4 (serif words), champagne #C9A96E (sans words), graphite #141414, line #2A2A2A */
+   Black #000, ivory #F2EDE4 (serif words), champagne #C9A96E (sans words), graphite #141414, line #2A2A2A
+   Layout: desktop first. ONE mobile block at the bottom (max-width 768px). */
 
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Jost:wght@300;400;500&display=swap");
 
@@ -13,7 +14,7 @@
   --serif: "Cormorant Garamond", "Times New Roman", Georgia, serif;
   --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
   --bar: 64px;
-  --ratio: 1.7784; /* 720 / 406 */
+  --ratio: 1.7734; /* 720 / 406 */
   color-scheme: dark;
 }
 
@@ -71,7 +72,7 @@ button, input, select { font: inherit; color: inherit; }
   background: var(--black);
 }
 
-/* The frame has the video's exact aspect ratio, and its edges feather into black */
+/* The frame has the video's exact aspect ratio; its edges feather into black */
 .frame {
   position: absolute;
   top: var(--bar);
@@ -96,19 +97,76 @@ button, input, select { font: inherit; color: inherit; }
   background: var(--black);
 }
 
-/* Corner interactives, top right of the stage */
+/* Stage titles: top left of the video, see-through panel */
+.titles {
+  position: absolute;
+  left: 32px;
+  top: calc(var(--bar) + 24px);
+  z-index: 20;
+  width: min(560px, 70vw);
+  height: 120px;
+}
+.title {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 16px 22px;
+  background: rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateX(-36px);
+  transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+.title.is-active { opacity: 1; transform: none; }
+.title h2 {
+  margin: 0;
+  font-size: clamp(44px, 5.2vw, 80px);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.title h2 .serif, .title h2 .sans { font-size: inherit; }
+
+/* Toggles under the title */
+.controls {
+  position: absolute;
+  left: 32px;
+  top: calc(var(--bar) + 24px + 128px);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toggle {
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(242, 237, 228, 0.4);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.3s ease, background 0.3s ease;
+}
+.toggle:hover { border-color: var(--champagne); background: rgba(0, 0, 0, 0.7); }
+.toggle:active { transform: scale(0.96); }
+
+/* Corner interactives, top right */
 .corner {
   position: absolute;
   top: calc(var(--bar) + 24px);
   right: 32px;
   z-index: 20;
   width: 230px;
+  height: 160px;
 }
 .widget {
   position: absolute;
   top: 0;
+  left: 0;
   right: 0;
-  width: 100%;
   opacity: 0;
   transform: translateX(24px);
   pointer-events: none;
@@ -135,7 +193,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 .meter .fill.flash { animation: flash 0.7s ease; }
 
-/* Ticket (corner) */
+/* Ticket */
 .ticket {
   position: relative;
   display: flex;
@@ -173,11 +231,6 @@ button, input, select { font: inherit; color: inherit; }
 }
 .ticket-stub.is-dragging { transition: none; cursor: grabbing; }
 .ticket-stub.torn { transform: translateX(160%); opacity: 0; }
-.ticket-stub:not(.torn)::after {
-  content: "";
-  position: absolute;
-  top: 0; bottom: 0;
-}
 
 /* Chips and segmented toggles */
 .chip {
@@ -196,61 +249,6 @@ button, input, select { font: inherit; color: inherit; }
 .chip.on { background: var(--champagne); border-color: var(--champagne); color: var(--black); }
 .seg { display: flex; gap: 6px; }
 .seg .chip { flex: 1; }
-
-/* Stage titles, bottom left, beside the car */
-.titles {
-  position: absolute;
-  left: 32px;
-  top: calc(var(--bar) + 24px);
-  z-index: 20;
-  width: min(560px, 70vw);
-  min-height: 130px;
-}
-.title {
-  position: absolute;
-  left: 0;
-  top: 0;
-  padding: 18px 22px;
-  background: rgba(0, 0, 0, 0.32);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  opacity: 0;
-  transform: translateX(-36px);
-  transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-  pointer-events: none;
-}
-.title.is-active { opacity: 1; transform: none; }
-.title h2 {
-  margin: 0;
-  font-size: clamp(44px, 5.4vw, 84px);
-  line-height: 0.98;
-  font-weight: 400;
-  letter-spacing: -0.015em;
-}
-.title h2 .serif, .title h2 .sans { font-size: inherit; }
-
-.controls {
-  position: absolute;
-  left: 0;
-  top: 118px;
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  pointer-events: auto;
-}
-.toggle {
-  padding: 10px 16px;
-  background: rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(242, 237, 228, 0.4);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.3s ease, background 0.3s ease;
-}
-.toggle:hover { border-color: var(--champagne); background: rgba(0, 0, 0, 0.7); }
-.toggle:active { transform: scale(0.96); }
-.toggle.pulse { animation: pulse 0.7s ease; }
 
 /* Rail: four dots down the right edge */
 .rail {
@@ -309,7 +307,7 @@ button, input, select { font: inherit; color: inherit; }
 .opt:hover { transform: translateY(-2px); border-color: #3a3a3a; }
 .opt:active { transform: scale(0.99); }
 .opt.on { border-color: var(--champagne); background: #0b0b0b; }
-.opt.pulse { animation: pulse 0.7s ease; }
+.opt.pulse, .toggle.pulse, .chip.pulse, .btn.pulse { animation: pulse 0.7s ease; }
 .o-name { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .o-price { font-family: var(--serif); font-size: 48px; line-height: 1; color: var(--ivory); }
 .opt.on .o-price { color: var(--champagne); }
@@ -392,6 +390,65 @@ button, input, select { font: inherit; color: inherit; }
 .f-brand .serif, .f-brand .sans { font-size: 32px; }
 .f-small { font-size: 12px; opacity: 0.6; }
 
+/* Before / after slider */
+.compare {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 702 / 395;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  user-select: none;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+.compare-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.compare-img.before { clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); }
+.compare-handle {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--split, 50%);
+  width: 2px;
+  background: var(--ivory);
+  transform: translateX(-1px);
+}
+.handle-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid var(--champagne);
+  background: rgba(0, 0, 0, 0.65);
+  color: var(--champagne);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  animation: pulse 2.4s ease-out infinite;
+}
+.tag {
+  position: absolute;
+  top: 14px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  background: rgba(0, 0, 0, 0.55);
+  padding: 6px 12px;
+}
+.tag.tl { left: 14px; }
+.tag.tr { right: 14px; }
+
 /* ---------- Animations ---------- */
 @keyframes pulse {
   0% { box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.6); }
@@ -402,34 +459,98 @@ button, input, select { font: inherit; color: inherit; }
   100% { background-color: transparent; }
 }
 
-/* ---------- Mobile: video on top, titles and widgets below it ---------- */
-@media (max-width: 860px) {
-  .station { padding: 96px 22px; }
-  .options { grid-template-columns: 1fr; }
-  .corner { right: 16px; width: 200px; top: auto; bottom: 150px; }
-  .titles { left: 16px; right: 16px; width: auto; bottom: 84px; }
-  .rail { right: 16px; }
-}
-
+/* ======================================================================
+   MOBILE (one block only)
+   Vertical stack inside the pinned stage:
+   company bar > stage title > video > toggles > corner widget
+   Every piece is positioned from the same three variables, so nothing overlaps.
+   ====================================================================== */
 @media (max-width: 768px) {
-  .topbar { padding: 0 20px; }
+  :root {
+    --bar: 56px;
+    --title-h: 52px;
+    --frame-top: calc(var(--bar) + var(--title-h));
+    --frame-h: calc(100vw * 0.6778); /* 610 / 900 */
+    --below: calc(var(--frame-top) + var(--frame-h));
+  }
+
+  .topbar { padding: 0 16px; }
+  .brand, .brand .serif, .brand .sans { font-size: 20px; }
+
+  /* Video: full width, directly under the title row */
   .frame {
+    top: var(--frame-top);
+    left: 0;
+    transform: none;
     width: 100vw;
     aspect-ratio: 900 / 610;
-    top: var(--bar);
     -webkit-mask-image:
-      linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%),
       linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
             mask-image:
-      linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%),
       linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
   }
-  .title h2 { font-size: clamp(38px, 11vw, 56px); }
-  .title { padding: 12px 14px; }
-  .controls { bottom: -50px; }
-  .total { padding: 12px 18px; }
+
+  /* Title: in its own row above the video, see-through, never on the car */
+  .titles {
+    left: 16px;
+    right: 16px;
+    top: calc(var(--bar) + 6px);
+    width: auto;
+    height: var(--title-h);
+  }
+  .title {
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .title h2 { font-size: clamp(32px, 9.4vw, 44px); }
+
+  /* Dots: along the bottom edge of the video */
+  .rail {
+    top: calc(var(--below) - 20px);
+    right: 16px;
+    transform: none;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  /* Toggles: one row under the video */
+  .controls {
+    top: calc(var(--below) + 10px);
+    left: 16px;
+    right: 16px;
+    gap: 8px;
+  }
+  .toggle { padding: 12px 14px; font-size: 10px; }
+  #open-stage { flex: 1; }
+
+  /* Corner widget: sits under the toggles */
+  .corner {
+    top: calc(var(--below) + 72px);
+    left: 16px;
+    right: 16px;
+    width: auto;
+    height: 150px;
+  }
+  .ticket { height: 76px; }
+
+  /* Station pages */
+  .station { padding: 80px 20px; }
+  .options { grid-template-columns: 1fr; }
+  .stitle { font-size: clamp(42px, 12vw, 62px); }
+  .lede { font-size: 17px; margin-bottom: 28px; }
+  .o-price { font-size: 40px; }
+
+  /* Total bar */
+  .total { padding: 12px 16px; gap: 12px; }
   .t-amount { font-size: 26px; }
-  .stitle { font-size: clamp(44px, 12vw, 64px); }
+  .btn { min-height: 44px; padding: 12px 20px; }
+
+  .book-form { padding: 64px 20px 0; }
+  .footer { padding: 80px 20px 130px; }
 }
 
 /* ---------- Reduced motion ---------- */
@@ -439,53 +560,5 @@ button, input, select { font: inherit; color: inherit; }
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
-  }
-}
-
-/* ---------- Mobile layout fix: titles on the video, widgets below it ---------- */
-@media (max-width: 768px) {
-  body { padding-bottom: 96px; }
-
-  .titles {
-    left: 16px;
-    top: calc(var(--bar) + 14px);
-    right: 16px;
-    width: auto;
-    min-height: 0;
-  }
-  .title {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: auto;
-    padding: 10px 14px;
-    background: rgba(0, 0, 0, 0.38);
-  }
-  .title h2 { font-size: clamp(34px, 10vw, 46px); line-height: 1; }
-  .controls {
-    top: 92px;
-    left: 0;
-    gap: 6px;
-  }
-  .controls .toggle { padding: 8px 12px; font-size: 10px; }
-  .title-wrap-spacer { height: 0; }
-
-  .corner {
-    top: calc(var(--bar) + 100vw * 0.678 + 22px);
-    left: 16px;
-    right: 16px;
-    width: auto;
-  }
-  .widget { position: relative; }
-  .widget:not(.on) { display: none; }
-  .widget.on { opacity: 1; transform: none; }
-  .ticket { height: 76px; }
-
-  .rail {
-    top: calc(var(--bar) + 100vw * 0.678 - 28px);
-    right: 16px;
-    transform: none;
-    flex-direction: row;
-    gap: 10px;
   }
 }

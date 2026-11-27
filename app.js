@@ -264,6 +264,36 @@
     syncPolishOptions();
   }));
 
+  /* Before / after slider */
+  const compare = document.getElementById("compare");
+  const handle = document.getElementById("compare-handle");
+  if (compare && handle) {
+    let split = 50;
+    let dragging = false;
+    const apply = (v) => {
+      split = Math.max(0, Math.min(100, v));
+      compare.style.setProperty("--split", split + "%");
+      handle.setAttribute("aria-valuenow", Math.round(split));
+    };
+    const fromX = (clientX) => {
+      const r = compare.getBoundingClientRect();
+      apply(((clientX - r.left) / r.width) * 100);
+    };
+    compare.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      compare.setPointerCapture(e.pointerId);
+      fromX(e.clientX);
+    });
+    compare.addEventListener("pointermove", (e) => { if (dragging) fromX(e.clientX); });
+    compare.addEventListener("pointerup", () => { dragging = false; });
+    compare.addEventListener("pointercancel", () => { dragging = false; });
+    handle.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") apply(split + 4);
+      if (e.key === "ArrowLeft") apply(split - 4);
+    });
+    apply(50);
+  }
+
   /* Services: single-choice groups and a running total */
   const totalEl = document.getElementById("total-amount");
   const totalBox = document.getElementById("total");

@@ -81,12 +81,12 @@
         <div class="title" data-start="0.75" data-end="1.00">
           <h2><span class="serif">Polish</span> <span class="sans">&amp; extras.</span></h2>
         </div>
+      </div>
 
-        <div class="controls">
-          <button class="toggle" type="button" id="prev" aria-label="Previous stage">&larr;</button>
-          <button class="toggle" type="button" id="open-stage">Open this stage</button>
-          <button class="toggle" type="button" id="next" aria-label="Next stage">&rarr;</button>
-        </div>
+      <div class="controls">
+        <button class="toggle" type="button" id="prev" aria-label="Previous stage">&larr;</button>
+        <button class="toggle" type="button" id="open-stage">Open this stage</button>
+        <button class="toggle" type="button" id="next" aria-label="Next stage">&rarr;</button>
       </div>
 
       <nav class="rail" aria-label="Stages">
@@ -174,6 +174,23 @@
         <span class="o-name">Ceramic coating</span><span class="o-price">On request</span>
         <span class="o-desc">Long-lasting protection for the paint.</span>
       </button>
+    </div>
+  </section>
+
+  <!-- Before and after: same front-on angle -->
+  <section class="station" id="s5">
+    <p class="kicker">The result</p>
+    <h3 class="stitle"><span class="serif">Before</span> <span class="sans">&amp; after.</span></h3>
+    <p class="lede">Same car, same angle. Drag across to see the difference.</p>
+    <div class="compare" id="compare">
+      <img class="compare-img after" src="after.jpg" alt="Car after valeting and polishing" draggable="false" />
+      <img class="compare-img before" src="before.jpg" alt="Car before valeting" draggable="false" />
+      <div class="compare-handle" id="compare-handle" role="slider" tabindex="0"
+           aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <span class="handle-knob" aria-hidden="true">&#8596;</span>
+      </div>
+      <span class="tag tl">Before</span>
+      <span class="tag tr">After</span>
     </div>
   </section>
 

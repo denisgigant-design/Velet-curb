@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Velvet Curb Valet</title>
+  <meta name="description" content="Velvet Curb Valet. Premium valet and detailing, from curb to key in minutes." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Velvet Curb Valet home">Velvet Curb</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="#pricing">Pricing</a>
+      <a href="#visit">Visit</a>
+      <a class="pill" href="#book">Book</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <p class="hero-kicker">Valet and detailing, reimagined</p>
+    <h1 class="hero-title">Your car, <em>handled</em>.</h1>
+    <p class="hero-sub">Scroll to watch it happen.</p>
+    <div class="hero-scroll" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- Scroll-scrubbed stage. Height is set in CSS; the video is pinned while you scroll. -->
+  <section class="scrub" id="scrub" aria-label="Scroll through the service">
+    <div class="stage">
+
+      <video
+        id="film"
+        class="film"
+        muted
+        playsinline
+        preload="auto"
+        poster="dirty.jpg"
+        aria-label="Video of your car being washed, detailed and polished"
+      >
+        <source src="desktop.mp4" type="video/mp4" />
+      </video>
+
+      <!-- AI-style HUD that tracks the car as the film scrubs -->
+      <div class="hud" aria-hidden="true">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <span class="tag tag-a">Vehicle detected</span>
+        <span class="tag tag-b">Key received</span>
+        <span class="tag tag-c">Surface scan 98%</span>
+      </div>
+
+      <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+      <!-- Chapter 1: Arrival -->
+      <article class="chapter ch-arrival" data-start="0.00" data-end="0.16">
+        <p class="ch-label">01 / Arrival</p>
+        <h2>We meet you at the curb.</h2>
+        <p>Pull up, step out, and the car is already in good hands.</p>
+        <button class="btn-ghost" type="button" data-ping>Tap to see the handoff</button>
+        <p class="ping-out" hidden>Handoff ready in under 60 seconds.</p>
+      </article>
+
+      <!-- Chapter 2: Keys (draggable ticket) -->
+      <article class="chapter ch-keys" data-start="0.16" data-end="0.32">
+        <h2>Drop your keys. We take it from here.</h2>
+        <div class="ticket" id="ticket" tabindex="0" role="slider" aria-label="Drag the ticket to reveal your car details" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="ticket-face">
+            <span class="ticket-stub">Ticket</span>
+            <span class="ticket-no">No. 0427</span>
+          </div>
+          <div class="ticket-reveal">
+            <strong>Bay 3</strong>
+            <span>Keys secured · Plate scanned · Ready in 12 min</span>
+          </div>
+        </div>
+        <p class="hint">Drag the ticket to reveal your details.</p>
+      </article>
+
+      <!-- Chapter 3: Inspection (before/after slider) -->
+      <article class="chapter ch-inspect" data-start="0.32" data-end="0.48">
+        <h2>Every panel, checked.</h2>
+        <div class="compare" id="compare">
+          <img class="compare-img after" src="clean.jpg" alt="Car after detailing" draggable="false" />
+          <img class="compare-img before" src="dirty.jpg" alt="Car before detailing" draggable="false" />
+          <div class="compare-handle" id="compare-handle" tabindex="0" role="slider" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
+          <span class="compare-label l">Before</span>
+          <span class="compare-label r">After</span>
+        </div>
+      </article>
+
+      <!-- Chapter 4: Service (animated counters) -->
+      <article class="chapter ch-service" data-start="0.48" data-end="0.64">
+        <h2>Care you can measure.</h2>
+        <div class="stats">
+          <div class="stat"><span class="num" data-to="12">0</span><span class="unit">min</span><span class="lbl">average wait</span></div>
+          <div class="stat"><span class="num" data-to="4800">0</span><span class="unit">+</span><span class="lbl">cars handled</span></div>
+          <div class="stat"><span class="num" data-to="98">0</span><span class="unit">%</span><span class="lbl">clients return</span></div>
+        </div>
+      </article>
+
+      <!-- Chapter 5: Pricing (swipe deck with tilt) -->
+      <article class="chapter ch-pricing" id="pricing" data-start="0.64" data-end="0.80">
+        <h2>Pick your ritual.</h2>
+        <div class="deck" id="deck">
+          <div class="pkg" data-tilt>
+            <p class="pkg-name">Curb</p>
+            <p class="pkg-price">$25</p>
+            <p>Valet and a quick rinse.</p>
+          </div>
+          <div class="pkg featured" data-tilt>
+            <p class="pkg-name">Velvet</p>
+            <p class="pkg-price">$79</p>
+            <p>Full wash, interior vacuum, and polish.</p>
+          </div>
+          <div class="pkg" data-tilt>
+            <p class="pkg-name">Monarch</p>
+            <p class="pkg-price">$149</p>
+            <p>Everything, plus ceramic sealant.</p>
+          </div>
+        </div>
+        <p class="hint">Hover or touch to tilt.</p>
+      </article>
+
+      <!-- Chapter 6: Booking (morphing form) -->
+      <article class="chapter ch-book" id="book" data-start="0.80" data-end="1.00">
+        <h2>Ready when you are.</h2>
+        <button class="btn-magnet" type="button" id="book-open">Book your spot</button>
+        <form class="book-form" id="book-form" hidden>
+          <label>Name <input name="name" required autocomplete="name" /></label>
+          <label>Date <input name="date" type="date" required /></label>
+          <label>Package
+            <select name="pkg">
+              <option>Curb</option>
+              <option selected>Velvet</option>
+              <option>Monarch</option>
+            </select>
+          </label>
+          <button class="btn-primary" type="submit">Confirm booking</button>
+          <p class="book-done" hidden>You're booked. We'll see you at the curb.</p>
+        </form>
+      </article>
+
+    </div>
+  </section>
+
+  <footer class="footer" id="visit">
+    <div>
+      <p class="f-title">Velvet Curb Valet</p>
+      <p>123 Placeholder Ave, Your City</p>
+    </div>
+    <div>
+      <p>Mon to Sat, 7am to 9pm</p>
+      <p>Sun, 9am to 6pm</p>
+    </div>
+    <p class="f-small">Placeholder business. Replace before launch.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

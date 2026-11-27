@@ -11,61 +11,44 @@
 
   <header class="topbar">
     <a class="brand" href="#top">Velvet Curb</a>
-    <nav class="topnav" aria-label="Primary">
-      <a href="#pricing">Pricing</a>
-      <a href="#visit">Visit</a>
-      <a class="pill" href="#book">Book</a>
-    </nav>
+    <a class="pill" href="#book">Book</a>
   </header>
 
-  <section class="hero" id="top">
-    <p class="hero-kicker">Valet and detailing</p>
-    <h1 class="hero-title">Your car, <em>handled</em>.</h1>
-    <p class="hero-sub">Scroll to watch it happen.</p>
-    <div class="hero-scroll" aria-hidden="true"><span></span></div>
-  </section>
+  <section class="scrub" id="scrub" aria-label="Velvet Curb Valet service">
+    <div class="stage" id="top">
 
-  <section class="scrub" id="scrub" aria-label="Scroll through the service">
-    <div class="stage">
+      <div class="video-box">
+        <video id="film" class="film" muted playsinline preload="auto" poster="dirty.jpg"
+               aria-label="Video of your car being washed, detailed and polished">
+          <source src="desktop.mp4" type="video/mp4" />
+        </video>
+      </div>
 
-      <video id="film" class="film" muted playsinline preload="auto" poster="dirty.jpg"
-             aria-label="Video of your car being washed, detailed and polished">
-        <source src="desktop.mp4" type="video/mp4" />
-      </video>
+      <div class="caption-zone">
 
-      <div class="chapters">
-
-        <article class="chapter ch-arrival" data-start="0.00" data-end="0.16">
-          <p class="ch-label">01 · Arrival</p>
+        <article class="chapter" data-start="0.00" data-end="0.16">
           <h2>We meet you at the curb.</h2>
-          <p>Pull up, step out, and the car is already in good hands.</p>
-          <button class="btn-ghost" type="button" data-ping>How the handoff works</button>
-          <p class="ping-out" hidden>Handoff ready in under 60 seconds.</p>
+          <p>Pull up, step out, and your car is already in good hands.</p>
         </article>
 
-        <article class="chapter ch-keys" data-start="0.16" data-end="0.32">
-          <p class="ch-label">02 · Keys</p>
+        <article class="chapter" data-start="0.16" data-end="0.32">
           <h2>Drop your keys. We take it from here.</h2>
-          <div class="ticket" id="ticket" tabindex="0" role="slider" aria-label="Drag the ticket to reveal your car details" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div class="ticket-face"><span class="ticket-stub">Ticket</span><span class="ticket-no">No. 0427</span></div>
+          <div class="ticket" id="ticket" tabindex="0" role="slider" aria-label="Drag to reveal your ticket details" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="ticket-face"><span>Ticket No. 0427</span></div>
             <div class="ticket-reveal"><strong>Bay 3</strong><span>Keys secured · Ready in 12 min</span></div>
           </div>
-          <p class="hint">Drag the ticket to reveal your details.</p>
         </article>
 
-        <article class="chapter ch-inspect" data-start="0.32" data-end="0.48">
-          <p class="ch-label">03 · Inspection</p>
+        <article class="chapter" data-start="0.32" data-end="0.48">
           <h2>Every panel, checked.</h2>
           <div class="compare" id="compare">
             <img class="compare-img after" src="clean.jpg" alt="Car after detailing" draggable="false" />
             <img class="compare-img before" src="dirty.jpg" alt="Car before detailing" draggable="false" />
             <div class="compare-handle" id="compare-handle" tabindex="0" role="slider" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
           </div>
-          <p class="hint">Drag to compare before and after.</p>
         </article>
 
-        <article class="chapter ch-service" data-start="0.48" data-end="0.64">
-          <p class="ch-label">04 · Service</p>
+        <article class="chapter" data-start="0.48" data-end="0.64">
           <h2>Care you can measure.</h2>
           <div class="stats">
             <div class="stat"><span class="num" data-to="12">0</span><span class="unit">min</span><span class="lbl">average wait</span></div>
@@ -74,31 +57,28 @@
           </div>
         </article>
 
-        <article class="chapter ch-pricing" id="pricing" data-start="0.64" data-end="0.80">
-          <p class="ch-label">05 · Pricing</p>
+        <article class="chapter" id="pricing" data-start="0.64" data-end="0.80">
           <h2>Pick your ritual.</h2>
           <div class="deck">
-            <div class="pkg" data-tilt>
+            <div class="pkg">
               <p class="pkg-name">Curb</p>
               <p class="pkg-price">$25</p>
               <p>Valet and a quick rinse.</p>
             </div>
-            <div class="pkg featured" data-tilt>
+            <div class="pkg featured">
               <p class="pkg-name">Velvet</p>
               <p class="pkg-price">$79</p>
               <p>Full wash, interior, and polish.</p>
             </div>
-            <div class="pkg" data-tilt>
+            <div class="pkg">
               <p class="pkg-name">Monarch</p>
               <p class="pkg-price">$149</p>
               <p>Everything, plus ceramic sealant.</p>
             </div>
           </div>
-          <p class="hint">Hover or touch to tilt.</p>
         </article>
 
-        <article class="chapter ch-book" id="book" data-start="0.80" data-end="1.00">
-          <p class="ch-label">06 · Booking</p>
+        <article class="chapter" id="book" data-start="0.80" data-end="1.00">
           <h2>Ready when you are.</h2>
           <button class="btn-primary" type="button" id="book-open">Book your spot</button>
           <form class="book-form" id="book-form" hidden>
@@ -118,18 +98,11 @@
 
       </div>
 
-      <div class="stage-bar">
-        <div class="dots" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
-        <p class="stage-note">Velvet Curb Valet · Scroll to explore</p>
-        <div class="progress"><span id="progress-bar"></span></div>
-      </div>
-
+      <div class="progress"><span id="progress-bar"></span></div>
     </div>
   </section>
 
-  <footer class="footer" id="visit">
+  <footer class="footer">
     <div>
       <p class="f-title">Velvet Curb Valet</p>
       <p>123 Placeholder Ave, Your City</p>

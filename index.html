@@ -10,107 +10,151 @@
 <body>
 
   <header class="topbar">
-    <a class="brand" href="#top">Velvet Curb</a>
-    <a class="pill" href="#book">Book</a>
+    <a class="brand" href="#top">Velvet <span>Curb</span></a>
+    <a class="reserve" href="#s4">Reserve</a>
   </header>
 
-  <section class="scrub" id="scrub" aria-label="Velvet Curb Valet service">
+  <div class="scrub" id="scrub">
     <div class="stage" id="top">
 
-      <div class="video-box">
-        <video id="film" class="film" muted playsinline preload="auto" poster="dirty.jpg"
-               aria-label="Video of your car being washed, detailed and polished">
-          <source src="desktop.mp4" type="video/mp4" />
-        </video>
+      <video id="film" class="film" muted playsinline preload="auto" poster="poster.jpg"
+             aria-label="Your car being washed, detailed and polished">
+        <source src="desktop.mp4" type="video/mp4" />
+      </video>
+
+      <!-- Station rail: four dots that move with the video -->
+      <nav class="rail" aria-label="Stations">
+        <a href="#s1" data-rail="0"><span class="dot"></span><span class="rail-label">Arrival</span></a>
+        <a href="#s2" data-rail="1"><span class="dot"></span><span class="rail-label">Inspection</span></a>
+        <a href="#s3" data-rail="2"><span class="dot"></span><span class="rail-label">Service</span></a>
+        <a href="#s4" data-rail="3"><span class="dot"></span><span class="rail-label">Booking</span></a>
+      </nav>
+
+      <!-- Titles that appear on the video at each station -->
+      <div class="titles">
+        <div class="title" data-start="0.00" data-end="0.25" data-link="#s1">
+          <h2><span class="serif">We meet</span> <span class="sans">you.</span></h2>
+          <a class="go" href="#s1">Go to arrival</a>
+        </div>
+        <div class="title" data-start="0.25" data-end="0.50" data-link="#s2">
+          <h2><span class="serif">Every</span> <span class="sans">panel.</span></h2>
+          <a class="go" href="#s2">Go to inspection</a>
+        </div>
+        <div class="title" data-start="0.50" data-end="0.75" data-link="#s3">
+          <h2><span class="serif">Measured</span> <span class="sans">care.</span></h2>
+          <a class="go" href="#s3">Go to service</a>
+        </div>
+        <div class="title" data-start="0.75" data-end="1.00" data-link="#s4">
+          <h2><span class="serif">Your</span> <span class="sans">turn.</span></h2>
+          <a class="go" href="#s4">Go to booking</a>
+        </div>
       </div>
 
-      <div class="caption-zone">
-
-        <article class="chapter" data-start="0.00" data-end="0.16">
-          <h2>We meet you at the curb.</h2>
-          <p>Pull up, step out, and your car is already in good hands.</p>
-        </article>
-
-        <article class="chapter" data-start="0.16" data-end="0.32">
-          <h2>Drop your keys. We take it from here.</h2>
-          <div class="ticket" id="ticket" tabindex="0" role="slider" aria-label="Drag to reveal your ticket details" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div class="ticket-face"><span>Ticket No. 0427</span></div>
-            <div class="ticket-reveal"><strong>Bay 3</strong><span>Keys secured · Ready in 12 min</span></div>
-          </div>
-        </article>
-
-        <article class="chapter" data-start="0.32" data-end="0.48">
-          <h2>Every panel, checked.</h2>
-          <div class="compare" id="compare">
-            <img class="compare-img after" src="clean.jpg" alt="Car after detailing" draggable="false" />
-            <img class="compare-img before" src="dirty.jpg" alt="Car before detailing" draggable="false" />
-            <div class="compare-handle" id="compare-handle" tabindex="0" role="slider" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
-          </div>
-        </article>
-
-        <article class="chapter" data-start="0.48" data-end="0.64">
-          <h2>Care you can measure.</h2>
-          <div class="stats">
-            <div class="stat"><span class="num" data-to="12">0</span><span class="unit">min</span><span class="lbl">average wait</span></div>
-            <div class="stat"><span class="num" data-to="4800">0</span><span class="unit">+</span><span class="lbl">cars handled</span></div>
-            <div class="stat"><span class="num" data-to="98">0</span><span class="unit">%</span><span class="lbl">clients return</span></div>
-          </div>
-        </article>
-
-        <article class="chapter" id="pricing" data-start="0.64" data-end="0.80">
-          <h2>Pick your ritual.</h2>
-          <div class="deck">
-            <div class="pkg">
-              <p class="pkg-name">Curb</p>
-              <p class="pkg-price">$25</p>
-              <p>Valet and a quick rinse.</p>
-            </div>
-            <div class="pkg featured">
-              <p class="pkg-name">Velvet</p>
-              <p class="pkg-price">$79</p>
-              <p>Full wash, interior, and polish.</p>
-            </div>
-            <div class="pkg">
-              <p class="pkg-name">Monarch</p>
-              <p class="pkg-price">$149</p>
-              <p>Everything, plus ceramic sealant.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="chapter" id="book" data-start="0.80" data-end="1.00">
-          <h2>Ready when you are.</h2>
-          <button class="btn-primary" type="button" id="book-open">Book your spot</button>
-          <form class="book-form" id="book-form" hidden>
-            <label>Name <input name="name" required autocomplete="name" /></label>
-            <label>Date <input name="date" type="date" required /></label>
-            <label>Package
-              <select name="pkg">
-                <option>Curb</option>
-                <option selected>Velvet</option>
-                <option>Monarch</option>
-              </select>
-            </label>
-            <button class="btn-primary" type="submit">Confirm booking</button>
-            <p class="book-done" hidden>You're booked. We'll see you at the curb.</p>
-          </form>
-        </article>
-
-      </div>
-
+      <p class="where">Where we are</p>
       <div class="progress"><span id="progress-bar"></span></div>
+    </div>
+  </div>
+
+  <!-- Station 1: Arrival, movie-style ticket -->
+  <section class="station" id="s1">
+    <p class="kicker">01 · Arrival</p>
+    <h3 class="station-title"><span class="serif">Drop your</span> <span class="sans">keys.</span></h3>
+    <p class="lede">Pull up, hand over the keys, and take the ticket. We take it from here.</p>
+
+    <div class="ticket-wrap">
+      <div class="ticket" id="ticket">
+        <div class="ticket-main">
+          <div class="ticket-head">
+            <span class="ticket-brand">Velvet Curb</span>
+            <span class="ticket-no">No. 0427</span>
+          </div>
+          <div class="ticket-body">
+            <span class="ticket-label">Bay</span>
+            <span class="ticket-value">3</span>
+            <span class="ticket-label">Ready in</span>
+            <span class="ticket-value">12 min</span>
+          </div>
+        </div>
+        <div class="ticket-stub" id="stub" role="slider" tabindex="0"
+             aria-label="Drag the stub to tear the ticket" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="stub-text">Keys secured</span>
+          <span class="stub-hand" aria-hidden="true">&#8594;</span>
+        </div>
+        <div class="perf" aria-hidden="true"></div>
+      </div>
+      <p class="hint">Drag the stub across to tear it off.</p>
     </div>
   </section>
 
+  <!-- Station 2: Inspection, before and after -->
+  <section class="station" id="s2">
+    <p class="kicker">02 · Inspection</p>
+    <h3 class="station-title"><span class="serif">See the</span> <span class="sans">difference.</span></h3>
+    <p class="lede">Every panel is checked and cleaned. Drag across the car to compare.</p>
+
+    <div class="compare" id="compare">
+      <img class="compare-img after" src="after.jpg" alt="Car after detailing" draggable="false" />
+      <img class="compare-img before" src="before.jpg" alt="Car before detailing" draggable="false" />
+      <div class="compare-handle" id="compare-handle" role="slider" tabindex="0"
+           aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <span class="handle-knob" aria-hidden="true">&#8596;</span>
+      </div>
+      <span class="tag tl">Before</span>
+      <span class="tag tr">After</span>
+    </div>
+  </section>
+
+  <!-- Station 3: Service, counters -->
+  <section class="station" id="s3">
+    <p class="kicker">03 · Service</p>
+    <h3 class="station-title"><span class="serif">Care you</span> <span class="sans">can measure.</span></h3>
+    <p class="lede">Numbers from our bays, updated as we go.</p>
+
+    <div class="stats">
+      <div class="stat"><span class="num" data-to="12">0</span><span class="unit">min</span><span class="lbl">average wait</span></div>
+      <div class="stat"><span class="num" data-to="4800">0</span><span class="unit">+</span><span class="lbl">cars handled</span></div>
+      <div class="stat"><span class="num" data-to="98">0</span><span class="unit">%</span><span class="lbl">clients return</span></div>
+    </div>
+  </section>
+
+  <!-- Station 4: Booking, tap a package, then reserve -->
+  <section class="station" id="s4">
+    <p class="kicker">04 · Booking</p>
+    <h3 class="station-title"><span class="serif">Choose your</span> <span class="sans">ritual.</span></h3>
+    <p class="lede">Tap a package to select it, then reserve your spot.</p>
+
+    <div class="packages" id="packages">
+      <button class="pkg" type="button" data-pkg="Curb" aria-pressed="false">
+        <span class="pkg-name">Curb</span>
+        <span class="pkg-price">$25</span>
+        <span class="pkg-desc">Valet and a quick rinse.</span>
+      </button>
+      <button class="pkg" type="button" data-pkg="Velvet" aria-pressed="true">
+        <span class="pkg-name">Velvet</span>
+        <span class="pkg-price">$79</span>
+        <span class="pkg-desc">Full wash, interior, and polish.</span>
+      </button>
+      <button class="pkg" type="button" data-pkg="Monarch" aria-pressed="false">
+        <span class="pkg-name">Monarch</span>
+        <span class="pkg-price">$149</span>
+        <span class="pkg-desc">Everything, plus ceramic sealant.</span>
+      </button>
+    </div>
+
+    <button class="btn" type="button" id="reserve-open">Reserve <span id="chosen">Velvet</span></button>
+
+    <form class="book-form" id="book-form" hidden>
+      <label>Name <input name="name" required autocomplete="name" /></label>
+      <label>Date <input name="date" type="date" required /></label>
+      <button class="btn" type="submit">Confirm booking</button>
+      <p class="book-done" hidden>You're booked. We'll see you at the curb.</p>
+    </form>
+  </section>
+
   <footer class="footer">
-    <div>
-      <p class="f-title">Velvet Curb Valet</p>
-      <p>123 Placeholder Ave, Your City</p>
-    </div>
-    <div>
-      <p>Mon to Sat, 7am to 9pm</p>
-      <p>Sun, 9am to 6pm</p>
-    </div>
+    <p class="f-brand"><span class="serif">Velvet</span> <span class="sans">Curb</span></p>
+    <p>123 Placeholder Ave, Your City</p>
+    <p>Mon to Sat, 7am to 9pm · Sun, 9am to 6pm</p>
     <p class="f-small">Placeholder business. Replace before launch.</p>
   </footer>
 

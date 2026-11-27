@@ -201,15 +201,15 @@ button, input, select { font: inherit; color: inherit; }
 .titles {
   position: absolute;
   left: 32px;
-  bottom: 84px;
+  top: calc(var(--bar) + 24px);
   z-index: 20;
   width: min(560px, 70vw);
-  min-height: 160px;
+  min-height: 130px;
 }
 .title {
   position: absolute;
   left: 0;
-  bottom: 0;
+  top: 0;
   padding: 18px 22px;
   background: rgba(0, 0, 0, 0.32);
   backdrop-filter: blur(6px);
@@ -232,7 +232,7 @@ button, input, select { font: inherit; color: inherit; }
 .controls {
   position: absolute;
   left: 0;
-  bottom: -64px;
+  top: 118px;
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
@@ -439,5 +439,53 @@ button, input, select { font: inherit; color: inherit; }
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Mobile layout fix: titles on the video, widgets below it ---------- */
+@media (max-width: 768px) {
+  body { padding-bottom: 96px; }
+
+  .titles {
+    left: 16px;
+    top: calc(var(--bar) + 14px);
+    right: 16px;
+    width: auto;
+    min-height: 0;
+  }
+  .title {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: auto;
+    padding: 10px 14px;
+    background: rgba(0, 0, 0, 0.38);
+  }
+  .title h2 { font-size: clamp(34px, 10vw, 46px); line-height: 1; }
+  .controls {
+    top: 92px;
+    left: 0;
+    gap: 6px;
+  }
+  .controls .toggle { padding: 8px 12px; font-size: 10px; }
+  .title-wrap-spacer { height: 0; }
+
+  .corner {
+    top: calc(var(--bar) + 100vw * 0.678 + 22px);
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+  .widget { position: relative; }
+  .widget:not(.on) { display: none; }
+  .widget.on { opacity: 1; transform: none; }
+  .ticket { height: 76px; }
+
+  .rail {
+    top: calc(var(--bar) + 100vw * 0.678 - 28px);
+    right: 16px;
+    transform: none;
+    flex-direction: row;
+    gap: 10px;
   }
 }

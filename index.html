@@ -4,157 +4,196 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Velvet Curb Valet</title>
-  <meta name="description" content="Velvet Curb Valet. Premium valet and detailing, from curb to key in minutes." />
+  <meta name="description" content="Velvet Curb Valet. Car valeting, detailing and polishing." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
   <header class="topbar">
-    <a class="brand" href="#top">Velvet <span>Curb</span></a>
-    <a class="reserve" href="#s4">Reserve</a>
+    <a class="brand" href="#top"><span class="serif">Velvet</span> <span class="sans">Curb Valet</span></a>
+    <a class="book-link" href="#s4">Book</a>
   </header>
 
   <div class="scrub" id="scrub">
     <div class="stage" id="top">
 
-      <video id="film" class="film" muted playsinline preload="auto" poster="poster.jpg"
-             aria-label="Your car being washed, detailed and polished">
-        <source src="desktop.mp4" type="video/mp4" />
-      </video>
+      <div class="frame" id="frame">
+        <video id="film" muted playsinline preload="auto" poster="poster.jpg"
+               aria-label="Your car being washed, vacuumed and polished">
+          <source src="desktop.mp4" type="video/mp4" />
+        </video>
+      </div>
 
-      <!-- Station rail: four dots that move with the video -->
-      <nav class="rail" aria-label="Stations">
-        <a href="#s1" data-rail="0"><span class="dot"></span><span class="rail-label">Arrival</span></a>
-        <a href="#s2" data-rail="1"><span class="dot"></span><span class="rail-label">Inspection</span></a>
-        <a href="#s3" data-rail="2"><span class="dot"></span><span class="rail-label">Service</span></a>
-        <a href="#s4" data-rail="3"><span class="dot"></span><span class="rail-label">Booking</span></a>
-      </nav>
+      <!-- Corner interactives: one shows per station -->
+      <div class="corner">
 
-      <!-- Titles that appear on the video at each station -->
+        <!-- Station 1: ticket -->
+        <div class="widget" data-w="0">
+          <p class="w-label">Your ticket</p>
+          <div class="ticket" id="ticket">
+            <div class="ticket-main"><span>Bay 3</span><span class="t-no">No. 0427</span></div>
+            <div class="ticket-stub" id="stub" role="slider" tabindex="0"
+                 aria-label="Drag the stub to tear the ticket" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span>Tear</span>
+            </div>
+          </div>
+          <p class="w-hint" id="ticket-hint">Drag the stub</p>
+        </div>
+
+        <!-- Station 2: foam meter -->
+        <div class="widget" data-w="1">
+          <p class="w-label">Foam level</p>
+          <div class="meter"><span class="fill" id="foam-fill"></span></div>
+          <p class="w-value"><span id="foam-val">0</span>%</p>
+        </div>
+
+        <!-- Station 3: bin meter -->
+        <div class="widget" data-w="2">
+          <p class="w-label">Bin</p>
+          <div class="meter"><span class="fill" id="bin-fill"></span></div>
+          <p class="w-value"><span id="bin-val">0</span>% full</p>
+          <button class="chip" type="button" id="bin-empty">Empty bin</button>
+        </div>
+
+        <!-- Station 4: gloss meter -->
+        <div class="widget" data-w="3">
+          <p class="w-label">Gloss</p>
+          <div class="meter"><span class="fill" id="gloss-fill"></span></div>
+          <div class="seg" role="group" aria-label="Polish type">
+            <button class="chip on" type="button" data-polish="normal">Normal</button>
+            <button class="chip" type="button" data-polish="three">3-stage</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Stage title, bottom left, beside the car -->
       <div class="titles">
-        <div class="title" data-start="0.00" data-end="0.25" data-link="#s1">
-          <h2><span class="serif">We meet</span> <span class="sans">you.</span></h2>
-          <a class="go" href="#s1">Go to arrival</a>
+        <div class="title" data-start="0.00" data-end="0.25">
+          <h2><span class="serif">Hand over</span> <span class="sans">keys.</span></h2>
         </div>
-        <div class="title" data-start="0.25" data-end="0.50" data-link="#s2">
-          <h2><span class="serif">Every</span> <span class="sans">panel.</span></h2>
-          <a class="go" href="#s2">Go to inspection</a>
+        <div class="title" data-start="0.25" data-end="0.50">
+          <h2><span class="serif">Foam</span> <span class="sans">&amp; rinse.</span></h2>
         </div>
-        <div class="title" data-start="0.50" data-end="0.75" data-link="#s3">
-          <h2><span class="serif">Measured</span> <span class="sans">care.</span></h2>
-          <a class="go" href="#s3">Go to service</a>
+        <div class="title" data-start="0.50" data-end="0.75">
+          <h2><span class="serif">Interior</span> <span class="sans">vacuum.</span></h2>
         </div>
-        <div class="title" data-start="0.75" data-end="1.00" data-link="#s4">
-          <h2><span class="serif">Your</span> <span class="sans">turn.</span></h2>
-          <a class="go" href="#s4">Go to booking</a>
+        <div class="title" data-start="0.75" data-end="1.00">
+          <h2><span class="serif">Polish</span> <span class="sans">&amp; extras.</span></h2>
+        </div>
+
+        <div class="controls">
+          <button class="toggle" type="button" id="prev" aria-label="Previous stage">&larr;</button>
+          <button class="toggle" type="button" id="open-stage">Open this stage</button>
+          <button class="toggle" type="button" id="next" aria-label="Next stage">&rarr;</button>
         </div>
       </div>
 
-      <p class="where">Where we are</p>
+      <nav class="rail" aria-label="Stages">
+        <span class="dot" data-d="0"></span>
+        <span class="dot" data-d="1"></span>
+        <span class="dot" data-d="2"></span>
+        <span class="dot" data-d="3"></span>
+      </nav>
+
       <div class="progress"><span id="progress-bar"></span></div>
     </div>
   </div>
 
-  <!-- Station 1: Arrival, movie-style ticket -->
+  <!-- Station 1 page -->
   <section class="station" id="s1">
-    <p class="kicker">01 · Arrival</p>
-    <h3 class="station-title"><span class="serif">Drop your</span> <span class="sans">keys.</span></h3>
-    <p class="lede">Pull up, hand over the keys, and take the ticket. We take it from here.</p>
-
-    <div class="ticket-wrap">
-      <div class="ticket" id="ticket">
-        <div class="ticket-main">
-          <div class="ticket-head">
-            <span class="ticket-brand">Velvet Curb</span>
-            <span class="ticket-no">No. 0427</span>
-          </div>
-          <div class="ticket-body">
-            <span class="ticket-label">Bay</span>
-            <span class="ticket-value">3</span>
-            <span class="ticket-label">Ready in</span>
-            <span class="ticket-value">12 min</span>
-          </div>
-        </div>
-        <div class="ticket-stub" id="stub" role="slider" tabindex="0"
-             aria-label="Drag the stub to tear the ticket" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <span class="stub-text">Keys secured</span>
-          <span class="stub-hand" aria-hidden="true">&#8594;</span>
-        </div>
-        <div class="perf" aria-hidden="true"></div>
-      </div>
-      <p class="hint">Drag the stub across to tear it off.</p>
+    <p class="kicker">Stage 1</p>
+    <h3 class="stitle"><span class="serif">Arrival</span> <span class="sans">&amp; booking.</span></h3>
+    <p class="lede">Pull up, hand over the keys, and take your ticket. We take it from here.</p>
+    <div class="options" data-group="valet">
+      <button class="opt" type="button" data-id="mini" data-price="90">
+        <span class="o-name">Mini valet</span><span class="o-price">€90</span>
+        <span class="o-desc">Exterior wash, foam, rinse and quick interior vacuum.</span>
+      </button>
+      <button class="opt" type="button" data-id="full" data-price="180">
+        <span class="o-name">Full valet</span><span class="o-price">€180</span>
+        <span class="o-desc">Full wash, deep interior vacuum, dash and glass.</span>
+      </button>
     </div>
   </section>
 
-  <!-- Station 2: Inspection, before and after -->
+  <!-- Station 2 page -->
   <section class="station" id="s2">
-    <p class="kicker">02 · Inspection</p>
-    <h3 class="station-title"><span class="serif">See the</span> <span class="sans">difference.</span></h3>
-    <p class="lede">Every panel is checked and cleaned. Drag across the car to compare.</p>
-
-    <div class="compare" id="compare">
-      <img class="compare-img after" src="after.jpg" alt="Car after detailing" draggable="false" />
-      <img class="compare-img before" src="before.jpg" alt="Car before detailing" draggable="false" />
-      <div class="compare-handle" id="compare-handle" role="slider" tabindex="0"
-           aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-        <span class="handle-knob" aria-hidden="true">&#8596;</span>
-      </div>
-      <span class="tag tl">Before</span>
-      <span class="tag tr">After</span>
+    <p class="kicker">Stage 2</p>
+    <h3 class="stitle"><span class="serif">Foam</span> <span class="sans">&amp; rinse.</span></h3>
+    <p class="lede">A thick foam layer lifts the grime before a clean rinse. Included in every valet.</p>
+    <div class="stage-card">
+      <p class="sc-line">Foam level on the video: <span id="foam-note">0%</span></p>
+      <button class="chip" type="button" data-pulse>Pulse the foam</button>
     </div>
   </section>
 
-  <!-- Station 3: Service, counters -->
+  <!-- Station 3 page -->
   <section class="station" id="s3">
-    <p class="kicker">03 · Service</p>
-    <h3 class="station-title"><span class="serif">Care you</span> <span class="sans">can measure.</span></h3>
-    <p class="lede">Numbers from our bays, updated as we go.</p>
-
-    <div class="stats">
-      <div class="stat"><span class="num" data-to="12">0</span><span class="unit">min</span><span class="lbl">average wait</span></div>
-      <div class="stat"><span class="num" data-to="4800">0</span><span class="unit">+</span><span class="lbl">cars handled</span></div>
-      <div class="stat"><span class="num" data-to="98">0</span><span class="unit">%</span><span class="lbl">clients return</span></div>
+    <p class="kicker">Stage 3</p>
+    <h3 class="stitle"><span class="serif">Interior</span> <span class="sans">vacuum.</span></h3>
+    <p class="lede">Every mat, seat and crevice, with the rubbish taken out as we go.</p>
+    <div class="stage-card">
+      <p class="sc-line">Bin level on the video: <span id="bin-note">0%</span></p>
+      <button class="chip" type="button" data-empty-link>Empty the bin</button>
     </div>
   </section>
 
-  <!-- Station 4: Booking, tap a package, then reserve -->
+  <!-- Station 4 page: polish, extras and services -->
   <section class="station" id="s4">
-    <p class="kicker">04 · Booking</p>
-    <h3 class="station-title"><span class="serif">Choose your</span> <span class="sans">ritual.</span></h3>
-    <p class="lede">Tap a package to select it, then reserve your spot.</p>
+    <p class="kicker">Stage 4</p>
+    <h3 class="stitle"><span class="serif">Polish</span> <span class="sans">&amp; extras.</span></h3>
+    <p class="lede">Choose a normal polish or a full 3-stage correction, then add extras.</p>
 
-    <div class="packages" id="packages">
-      <button class="pkg" type="button" data-pkg="Curb" aria-pressed="false">
-        <span class="pkg-name">Curb</span>
-        <span class="pkg-price">$25</span>
-        <span class="pkg-desc">Valet and a quick rinse.</span>
+    <div class="options" data-group="polish">
+      <button class="opt" type="button" data-id="polish-normal" data-price="150">
+        <span class="o-name">Normal polish</span><span class="o-price">€150</span>
+        <span class="o-desc">Single-stage polish for depth and gloss.</span>
       </button>
-      <button class="pkg" type="button" data-pkg="Velvet" aria-pressed="true">
-        <span class="pkg-name">Velvet</span>
-        <span class="pkg-price">$79</span>
-        <span class="pkg-desc">Full wash, interior, and polish.</span>
-      </button>
-      <button class="pkg" type="button" data-pkg="Monarch" aria-pressed="false">
-        <span class="pkg-name">Monarch</span>
-        <span class="pkg-price">$149</span>
-        <span class="pkg-desc">Everything, plus ceramic sealant.</span>
+      <button class="opt" type="button" data-id="polish-3" data-price="400">
+        <span class="o-name">3-stage polish</span><span class="o-price">€400</span>
+        <span class="o-desc">Full paint correction. Takes 4 to 5 hours.</span>
       </button>
     </div>
 
-    <button class="btn" type="button" id="reserve-open">Reserve <span id="chosen">Velvet</span></button>
-
-    <form class="book-form" id="book-form" hidden>
-      <label>Name <input name="name" required autocomplete="name" /></label>
-      <label>Date <input name="date" type="date" required /></label>
-      <button class="btn" type="submit">Confirm booking</button>
-      <p class="book-done" hidden>You're booked. We'll see you at the curb.</p>
-    </form>
+    <h4 class="sub">Extras</h4>
+    <div class="options" data-group="extras">
+      <button class="opt" type="button" data-id="headlight-1" data-price="60">
+        <span class="o-name">Headlight restoration</span><span class="o-price">€60</span>
+        <span class="o-desc">One headlight.</span>
+      </button>
+      <button class="opt" type="button" data-id="headlight-2" data-price="100">
+        <span class="o-name">Headlight restoration</span><span class="o-price">€100</span>
+        <span class="o-desc">Both headlights.</span>
+      </button>
+      <button class="opt" type="button" data-id="leather" data-price="0">
+        <span class="o-name">Leather treatment</span><span class="o-price">On request</span>
+        <span class="o-desc">Cleaned, conditioned and protected.</span>
+      </button>
+      <button class="opt" type="button" data-id="ceramic" data-price="0">
+        <span class="o-name">Ceramic coating</span><span class="o-price">On request</span>
+        <span class="o-desc">Long-lasting protection for the paint.</span>
+      </button>
+    </div>
   </section>
+
+  <!-- Running total -->
+  <div class="total" id="total" aria-live="polite">
+    <span class="t-label">Your total</span>
+    <span class="t-amount" id="total-amount">€0</span>
+    <button class="btn" type="button" id="reserve">Reserve</button>
+  </div>
+
+  <form class="book-form" id="book-form" hidden>
+    <label>Name <input name="name" required autocomplete="name" /></label>
+    <label>Date <input name="date" type="date" required /></label>
+    <button class="btn" type="submit">Confirm booking</button>
+    <p class="book-done" hidden>You're booked. We'll see you at the curb.</p>
+  </form>
 
   <footer class="footer">
-    <p class="f-brand"><span class="serif">Velvet</span> <span class="sans">Curb</span></p>
+    <p class="f-brand"><span class="serif">Velvet</span> <span class="sans">Curb Valet</span></p>
     <p>123 Placeholder Ave, Your City</p>
-    <p>Mon to Sat, 7am to 9pm · Sun, 9am to 6pm</p>
     <p class="f-small">Placeholder business. Replace before launch.</p>
   </footer>
 
